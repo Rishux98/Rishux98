@@ -6,17 +6,14 @@
 
 <p align="left">
   <a href="https://github.com/Rishux98" target="_blank"><img src="https://skillicons.dev/icons?i=github" height="40" alt="GitHub" /></a>
-  <a href="https://www.linkedin.com/in/YOUR_LINKEDIN" target="_blank"><img src="https://skillicons.dev/icons?i=linkedin" height="40" alt="LinkedIn" /></a>
-  <a href="https://www.instagram.com/YOUR_INSTAGRAM" target="_blank"><img src="https://skillicons.dev/icons?i=instagram" height="40" alt="Instagram" /></a>
-  <a href="https://x.com/YOUR_X_HANDLE" target="_blank"><img src="https://skillicons.dev/icons?i=twitter" height="40" alt="X / Twitter" /></a>
-  <a href="https://discord.com/users/YOUR_DISCORD_ID" target="_blank"><img src="https://skillicons.dev/icons?i=discord" height="40" alt="Discord" /></a>
-  <a href="mailto:YOUR_EMAIL" target="_blank"><img src="https://skillicons.dev/icons?i=gmail" height="40" alt="Email" /></a>
+  <a href="https://www.linkedin.com/in/rishav-x-raj/" target="_blank"><img src="https://skillicons.dev/icons?i=linkedin" height="40" alt="LinkedIn" /></a>
+  <a href="mailto:rishavraj74799@gmail.com" target="_blank"><img src="https://skillicons.dev/icons?i=gmail" height="40" alt="Email" /></a>
 </p>
 
 ### 🛠️ Languages and Tools
 
 <p align="left">
-  <img src="https://skillicons.dev/icons?i=html,css,js,ts,react,nodejs,express,python,cpp,tailwind,mongodb,git,github,vscode,vercel&perline=15" alt="Languages and tools" />
+  <img src="https://skillicons.dev/icons?i=html,css,js,ts,react,nextjs,nodejs,express,python,cpp,tailwind,mongodb,postgres,redis,docker,linux,git,github,postman,vscode,vercel&perline=11" alt="Languages and tools" />
 </p>
 
 ### 📊 GitHub Stats
