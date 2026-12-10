@@ -19,8 +19,9 @@ DISPLAY_NAME = ["Rishav", "Raj"]          # one line per entry
 TAGLINE = "Coffee / Creatine / Code"     # shown under the name
 LOCATION = ""                             # e.g. "Bihar, India" ("" hides it)
 BIO = [                                   # bottom of the card, one entry per line
-    "I write code that works perfectly, on my machine.",
-    "Powered by coffee, creatine and questionable commits.",
+    "Hey, I'm Rishav: I write code that works perfectly until someone else runs it.",
+    "I lift heavy in the gym and even heavier bugs at 3 AM.",
+    "Currently shipping side projects faster than I ship assignments.",
 ]
 ACCENT = "#3b82f6"                        # blue accent, like the reference
 INVERT = True                             # True if your photo comes out "negative"
@@ -100,7 +101,7 @@ def build_svg(rows):
     # Courier glyphs are ~0.6em wide: shrink the bio so its longest line fits the card
     bio_size = min(30, int((W - 160) / (0.6 * max([len(t) for t in BIO] or [1]))))
     bio = "".join(
-        f'<text x="80" y="{622 + i * (bio_size + 14)}" class="bio" font-size="{bio_size}" style="animation-delay:{1.2 + i * 0.2}s">{escape(t)}</text>'
+        f'<text x="80" y="{612 + i * (bio_size + 12)}" class="bio" font-size="{bio_size}" style="animation-delay:{1.2 + i * 0.2}s">{escape(t)}</text>'
         for i, t in enumerate(BIO)
     )
 
