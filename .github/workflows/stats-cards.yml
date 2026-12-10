@@ -15,6 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      - uses: actions/checkout@v4
       - name: Build GitHub profile summary cards
         uses: vn7n24fzkq/github-profile-summary-cards@release
         env:
