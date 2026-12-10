@@ -18,6 +18,10 @@ USERNAME = "Rishux98"
 DISPLAY_NAME = ["Rishav", "Raj"]          # one line per entry
 TAGLINE = "Coffee / Creatine / Code"     # shown under the name
 LOCATION = ""                             # e.g. "Bihar, India" ("" hides it)
+BIO = [                                   # bottom of the card, one entry per line
+    "I build things for the web and break them to learn how they work.",
+    "Fueled by coffee, creatine and curiosity.",
+]
 ACCENT = "#3b82f6"                        # blue accent, like the reference
 INVERT = True                             # True if your photo comes out "negative"
 OUT = "assets/profile-card.svg"
@@ -39,30 +43,8 @@ def http(url, data=None):
         return r.read()
 
 
-def stats():
-    user = json.loads(http(f"https://api.github.com/users/{USERNAME}"))
-    stars, page = 0, 1
-    while True:
-        repos = json.loads(http(f"https://api.github.com/users/{USERNAME}/repos?per_page=100&page={page}"))
-        stars += sum(r.get("stargazers_count", 0) for r in repos if not r.get("fork"))
-        if len(repos) < 100:
-            break
-        page += 1
-    contributions = "—"
-    if TOKEN:
-        q = {"query": "query($u:String!){user(login:$u){contributionsCollection{contributionCalendar{totalContributions}}}}",
-             "variables": {"u": USERNAME}}
-        try:
-            res = json.loads(http("https://api.github.com/graphql", json.dumps(q).encode()))
-            contributions = res["data"]["user"]["contributionsCollection"]["contributionCalendar"]["totalContributions"]
-        except Exception as e:  # keep the card working even if GraphQL fails
-            print("contributions lookup failed:", e)
-    return user, {
-        "REPOSITORIES": user.get("public_repos", 0),
-        "STARS": stars,
-        "CONTRIBUTIONS": contributions,
-        "FOLLOWERS": user.get("followers", 0),
-    }
+def profile():
+    return json.loads(http(f"https://api.github.com/users/{USERNAME}"))
 
 
 def ascii_rows(avatar_url):
@@ -96,11 +78,7 @@ def ascii_rows(avatar_url):
     return rows
 
 
-def fmt(n):
-    return f"{n:,}" if isinstance(n, int) else str(n)
-
-
-def build_svg(rows, numbers):
+def build_svg(rows):
     pw, ph = COLS * CHAR_W, ROWS * LINE_H
     px0, py0 = 1110 - pw, 80 + (470 - ph) / 2
     pcx, pcy = px0 + pw / 2, py0 + ph / 2
@@ -119,15 +97,12 @@ def build_svg(rows, numbers):
     sub_y = 250 + len(DISPLAY_NAME) * 92 - 20
     loc = f'<text x="80" y="{sub_y + 32}" class="mono dim">{escape(LOCATION)}</text>' if LOCATION else ""
 
-    cells = []
-    for i, (label, val) in enumerate(numbers.items()):
-        x = 80 + i * 262
-        cells.append(
-            f'<g class="stat" style="animation-delay:{1.2 + i * 0.15}s">'
-            f'<text x="{x}" y="622" class="label">{label}</text>'
-            f'<circle cx="{x + 225}" cy="618" r="3" fill="{ACCENT}" class="blink" style="animation-delay:{i * 0.4}s"/>'
-            f'<text x="{x}" y="664" class="num">{escape(fmt(val))}</text></g>'
-        )
+    # Courier glyphs are ~0.6em wide: shrink the bio so its longest line fits the card
+    bio_size = min(30, int((W - 160) / (0.6 * max([len(t) for t in BIO] or [1]))))
+    bio = "".join(
+        f'<text x="80" y="{622 + i * (bio_size + 14)}" class="bio" font-size="{bio_size}" style="animation-delay:{1.2 + i * 0.2}s">{escape(t)}</text>'
+        for i, t in enumerate(BIO)
+    )
 
     ink, soft, line = "#0b0f19", "#6b7280", "#e3e6ec"
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">
@@ -138,24 +113,23 @@ def build_svg(rows, numbers):
   <pattern id="hatch" width="4" height="3.2" patternUnits="userSpaceOnUse">
     <rect width="4" height="1.9" fill="{ink}"/>
   </pattern>
+  <pattern id="hatch-sm" width="4" height="2" patternUnits="userSpaceOnUse">
+    <rect width="4" height="1.25" fill="{ink}"/>
+  </pattern>
   <clipPath id="dclip"><circle cx="{pcx:.1f}" cy="{pcy:.1f}" r="{ph / 2 + 5:.0f}"/></clipPath>
 </defs>
 <style>
-  .mono,.label,.num,.a{{font-family:'JetBrains Mono','Fira Code',Consolas,'Courier New',monospace}}
+  .mono,.a{{font-family:'JetBrains Mono','Fira Code',Consolas,'Courier New',monospace}}
   .tiny{{font:600 11px 'Courier New',monospace;letter-spacing:4px;fill:{soft}}}
   .hello{{font:600 13px 'Courier New',monospace;letter-spacing:5px;fill:{ACCENT}}}
   .name{{font:700 96px 'Courier New',Consolas,monospace;fill:url(#hatch);animation:fade 1s ease backwards}}
   .mono{{font-size:17px;font-weight:700;fill:{ink}}}
   .dim{{font-size:13px;font-weight:400;fill:{soft}}}
-  .label{{font-size:11px;letter-spacing:4px;fill:{soft}}}
-  .num{{font-size:30px;fill:{ink}}}
+  .bio{{font-family:'Courier New',Consolas,monospace;font-weight:700;fill:url(#hatch-sm);animation:fade 1s ease backwards}}
   .a{{font-size:7.4px;fill:{ink};white-space:pre;animation:fade .5s ease backwards}}
-  .stat{{animation:fade .6s ease backwards}}
-  .blink{{animation:blink 2.4s ease-in-out infinite}}
   .spin{{transform-origin:{pcx:.1f}px {pcy:.1f}px;animation:spin 40s linear infinite}}
   .spin2{{transform-origin:{pcx:.1f}px {pcy:.1f}px;animation:spin 60s linear infinite reverse}}
   @keyframes fade{{from{{opacity:0}}to{{opacity:1}}}}
-  @keyframes blink{{0%,100%{{opacity:1}}50%{{opacity:.15}}}}
   @keyframes spin{{to{{transform:rotate(360deg)}}}}
 </style>
 
@@ -176,18 +150,16 @@ def build_svg(rows, numbers):
 <g clip-path="url(#dclip)">{"".join(art)}</g>
 
 <line x1="60" y1="580" x2="{W - 60}" y2="580" stroke="{line}"/>
-{"".join(cells)}
-<text x="{W - 60}" y="{H - 40}" class="dim" text-anchor="end" font-size="11">github.com/{escape(USERNAME)}</text>
+{bio}
 </svg>'''
 
 
 def main():
-    user, numbers = stats()
-    rows = ascii_rows(user["avatar_url"])
+    rows = ascii_rows(profile()["avatar_url"])
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as f:
-        f.write(build_svg(rows, numbers))
-    print("wrote", OUT, numbers)
+        f.write(build_svg(rows))
+    print("wrote", OUT)
 
 
 if __name__ == "__main__":
