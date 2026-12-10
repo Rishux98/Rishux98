@@ -19,8 +19,8 @@ DISPLAY_NAME = ["Rishav", "Raj"]          # one line per entry
 TAGLINE = "Coffee / Creatine / Code"     # shown under the name
 LOCATION = ""                             # e.g. "Bihar, India" ("" hides it)
 BIO = [                                   # bottom of the card, one entry per line
-    "I build things for the web and break them to learn how they work.",
-    "Fueled by coffee, creatine and curiosity.",
+    "I write code that works perfectly, on my machine.",
+    "Powered by coffee, creatine and questionable commits.",
 ]
 ACCENT = "#3b82f6"                        # blue accent, like the reference
 INVERT = True                             # True if your photo comes out "negative"
