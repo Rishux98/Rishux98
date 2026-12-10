@@ -16,7 +16,7 @@ from PIL import Image, ImageEnhance, ImageOps
 # ----------------------------------------------------------------- edit me
 USERNAME = "Rishux98"
 DISPLAY_NAME = ["Rishav", "Raj"]          # one line per entry
-TAGLINE = "Python / JavaScript / Web"     # shown under the name
+TAGLINE = "Coffee / Creatine / Code"     # shown under the name
 LOCATION = ""                             # e.g. "Bihar, India" ("" hides it)
 ACCENT = "#3b82f6"                        # blue accent, like the reference
 INVERT = True                             # True if your photo comes out "negative"
